@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Danny and Cassie Posadas
 
-## Getting Started
+A Next.js website for Danny and Cassie Posadas, Chi Alpha missionaries serving college students in Arkansas.
 
-First, run the development server:
+The site includes public ministry pages, Sanity-powered devotionals and updates, and a Mailchimp newsletter signup.
+
+## Tech Stack
+
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Sanity CMS via `next-sanity`
+- Mailchimp newsletter API
+- Lucide icons
+
+## Local Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Create `.env.local` with the needed integration values.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Mailchimp:
 
-## Deploy on Vercel
+```text
+MAILCHIMP_API_KEY=
+MAILCHIMP_AUDIENCE_ID=
+MAILCHIMP_SERVER_PREFIX=
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Contentful variables may exist in the current local environment, but the app currently uses Sanity for posts.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+CONTENTFUL_SPACE_ID=
+CONTENTFUL_ACCESS_TOKEN=
+CONTENTFUL_PREVIEW_ACCESS_TOKEN=
+```
+
+## Content Model
+
+Sanity posts are split by category slug:
+
+- `devotional`: shown on `/devotional` and `/devotional/[slug]`
+- `update`: shown in Latest Updates sections and `/updates/[slug]`
+
+The Sanity project is configured in:
+
+```text
+lib/sanity.ts
+```
+
+Shared post queries and types live in:
+
+```text
+lib/posts.ts
+```
+
+## Routes
+
+Public pages:
+
+- `/`
+- `/about-us`
+- `/giving`
+- `/contact`
+- `/devotional`
+- `/devotional/[slug]`
+- `/updates/[slug]`
+
+API routes:
+
+- `/api/subscribe`
+
+## Design System Notes
+
+Design guidance is documented in:
+
+```text
+DESIGN.md
+```
+
+Shared components include:
+
+- `PageHero`
+- `PostHero`
+- `PostCard`
+- `PostBody`
+- `Navbar`
+- `Footer`
+- `SubscribeForm`
+
+## Deployment
+
+This app is ready to deploy on Vercel or another Next.js-compatible host.
+
+Make sure production environment variables are configured before enabling newsletter signup in production.
