@@ -31,9 +31,9 @@ export default function RootLayout({
       lang="en"
       className={`${montserrat.variable} ${maitree.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-cream text-onyx">
         <Navbar />
-        {children}
+        <main className="flex-1">{children}</main>
         <Footer />
       </body>
     </html>

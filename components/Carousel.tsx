@@ -31,14 +31,14 @@ export default function Carousel({ slides }: { slides: string[] }) {
                 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
                 onClick={() => scrollTo(index)}
-                className="absolute cursor-pointer bg-white rounded-xl" // Matches your page bg
+                className="absolute cursor-pointer rounded-2xl bg-white" // Matches your page bg
               >
                 <Image
                   src={src}
                   alt="Missionary Slide"
                   width={500}
                   height={350}
-                  className="w-75 md:w-125 h-87.5 object-cover rounded-2xl shadow-2xl"
+                  className="h-87.5 w-75 rounded-2xl object-cover shadow-2xl md:w-125"
                 />
               </motion.div>
             );

@@ -1,6 +1,8 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="bg-plum flex text-white justify-between px-32">
+    <footer className="section-pad flex flex-col gap-4 bg-plum py-6 text-white md:flex-row md:justify-between">
       <div className="flex flex-col py-6">
         <span className="font-sans leading-none font-small-caps text-xl">
           Danny and Cassie Posadas
@@ -12,8 +14,16 @@ export default function Footer() {
           info@email.com
         </span>
       </div>
-      <div className="py-6 font-sans font-light text-sm">
-        Website built by andrew-posadas.dev
+      <div className="font-sans text-sm font-light md:py-6">
+        Website built by{" "}
+        <Link
+          href="https://andrew-posadas.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-white/85 transition-colors hover:text-white"
+        >
+          andrew-posadas.dev
+        </Link>
       </div>
     </footer>
   );

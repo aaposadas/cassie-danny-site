@@ -1,77 +1,120 @@
 import Image from "next/image";
+import PageHero from "@/components/PageHero";
+import {Mail, MapPin, MessageCircle} from "lucide-react";
 
 export default async function Contact() {
   return (
-    <div>
-      {/* Hero Section */}
-      <div className="relative flex justify-center items-center py-42 text-white bg-[url('/connect.jpg')] bg-center bg-cover">
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-olive/80"></div>
+    <div className="bg-cream">
+      <PageHero
+        title="Let's Connect!"
+        image="/connect.jpg"
+        accent="none"
+        wave="ripple"
+      />
 
-        {/* Content */}
-        <h1 className="relative">Let&apos;s Connect!</h1>
-
-        {/* Curved bottom SVG */}
-        <svg
-          className="absolute -bottom-px w-full translate-y-px"
-          viewBox="0 0 1440 320"
-        >
-          <path
-            fill="white"
-            d="M0,233L48,219.7C96,207,192,179.5,288,182.4C384,185,480,217,576,225C672,233,768,217,864,206.4C960,195.5,1056,190.5,1152,195.7C1248,201,1344,217,1392,225L1440,233L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"
-          ></path>
-        </svg>
-      </div>
-
-      <div className="px-32 pt-4 pb-24 flex gap-24 font-sans">
-        <div className="w-1/2 flex flex-col gap-4">
-          <Image
-            src="/contact_us.jpg"
-            alt="Contact Us"
-            width={400}
-            height={200}
-            className="rounded-xl shadow-lg"
-          />
-          <span>
-            To schedule an observational tour, please fill out the contact form.
-            We will be in touch within two business days.  For all other
-            questions, you can reach us through the contact form, by phone at
-            (651) 450-6993, or by email at info@mvmontessori.org.  1575 Charlton
-            Street West Saint Paul, MN 55118
-          </span>
+      <section className="section-pad section-y flex flex-col gap-10 font-sans">
+        <div className="max-w-3xl">
+          <h2>We’d Love to Hear From You</h2>
+          <p className="mt-4 text-lg leading-8 text-onyx/75">
+            Send us a note, ask a question, or reach out about partnership,
+            prayer, or connecting with Chi Alpha ministry in Arkansas.
+          </p>
         </div>
-        <div className="w-1/2 flex flex-col gap-4 items-end">
-          <h2>We’d love to hear from you!</h2>
 
-          <form
-            className="rounded-xl
-  space-y-4 w-3/4"
-          >
-            {/* Row 1 */}
-            <div className="grid grid-cols-2 gap-4">
-              <input placeholder="First Name" required className="input" />
-              <input placeholder="Last Name" required className="input" />
+        <div className="grid gap-8 lg:grid-cols-[380px_1fr]">
+          <aside className="site-card">
+            <div className="relative h-64 w-full">
+              <Image
+                src="/contact_us.jpg"
+                alt="Contact Us"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-onyx/20" />
             </div>
 
-            {/* Row 2 */}
-            <div className="grid grid-cols-2 gap-4">
-              <input placeholder="Email" required className="input" />
-              <input placeholder="Phone Number" required className="input" />
-            </div>
+            <div className="flex flex-col gap-6 p-8">
+              <div>
+                <h3 className="card-title">Contact Details</h3>
+                <p className="mt-3 leading-7 text-onyx/75">
+                  We would be glad to connect with you about giving,
+                  newsletters, campus ministry, or prayer.
+                </p>
+              </div>
 
-            {/* Button */}
-            <button
-              type="submit"
-              className="mt-2 px-6 py-2 rounded-lg
-      bg-[#7C616C] text-white
-      hover:bg-[#6b535d]
-      transition"
-            >
-              Subscribe
-            </button>
-          </form>
+              <div className="flex flex-col gap-4">
+                <div className="flex gap-3">
+                  <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-olive/15 text-olive">
+                    <Mail size={18} />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Email</p>
+                    <p className="text-onyx/70">info@email.com</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-olive/15 text-olive">
+                    <MapPin size={18} />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Location</p>
+                    <p className="text-onyx/70">Conway, Arkansas</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <div className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-olive/15 text-olive">
+                    <MessageCircle size={18} />
+                  </div>
+                  <div>
+                    <p className="font-semibold">Response</p>
+                    <p className="text-onyx/70">
+                      We’ll follow up as soon as we can.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div className="site-card p-6 md:p-8">
+            <form className="flex flex-col gap-5">
+              <div>
+                <h2>Send a Message</h2>
+                <p className="mt-2 text-onyx/70">
+                  Share your contact information and what you’d like to connect
+                  about.
+                </p>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <input placeholder="First Name" required className="input" />
+                <input placeholder="Last Name" required className="input" />
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <input
+                  type="email"
+                  placeholder="Email"
+                  required
+                  className="input"
+                />
+                <input placeholder="Phone Number" className="input" />
+              </div>
+
+              <textarea
+                placeholder="Message"
+                required
+                rows={6}
+                className="input resize-none"
+              />
+
+              <button type="submit" className="btn-primary w-full sm:w-fit">
+                Send Message
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

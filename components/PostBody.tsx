@@ -14,7 +14,7 @@ const portableTextComponents: PortableTextComponents = {
       }
 
       return (
-        <div className="my-10 overflow-hidden rounded-3xl">
+        <div className="my-10 overflow-hidden rounded-2xl">
           <Image
             src={urlForImage(value).width(1200).height(700).fit("crop").url()}
             alt={value.alt || "Post image"}

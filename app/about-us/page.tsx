@@ -1,4 +1,5 @@
 import Carousel from "@/components/Carousel";
+import PageHero from "@/components/PageHero";
 import { client } from "@/lib/sanity";
 import PostCard from "@/components/PostCard";
 import {
@@ -15,27 +16,13 @@ export default async function AboutUs() {
   );
 
   return (
-    <div>
-      {/* Hero Section */}
-      <div className="relative flex justify-center items-center py-42 text-white bg-[url('/leaves.jpg')] bg-center bg-cover">
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-black/50"></div>
-
-        {/* Content */}
-        <h1 className="relative">Called to Serve</h1>
-
-        {/* Curved bottom SVG */}
-        <svg
-          className="absolute -bottom-px w-full translate-y-px"
-          viewBox="0 0 1440 100"
-        >
-          {" "}
-          <path
-            d="M0,0 C720,100 720,100 1440,0 L1440,100 L0,100 Z"
-            fill="white"
-          />
-        </svg>
-      </div>
+    <div className="bg-cream">
+      <PageHero
+        title="Called to Serve"
+        image="/leaves.jpg"
+        accent="plum"
+        wave="arc"
+      />
 
       {/* Carousel */}
       <Carousel
@@ -43,7 +30,7 @@ export default async function AboutUs() {
       />
 
       {/*About Us Text*/}
-      <div className="px-32 font-sans">
+      <div className="section-pad font-sans">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eu augue
         convallis, commodo tellus quis, egestas leo. Lorem ipsum dolor sit amet,
         consectetur adipiscing elit. Interdum et malesuada fames ac ante ipsum
@@ -62,15 +49,15 @@ export default async function AboutUs() {
         et pretium in, sagittis consequat nibh.
       </div>
 
-      <section className="px-32 py-12 bg-cream text-onyx flex flex-col gap-4">
+      <section className="section-pad flex flex-col gap-4 bg-cream py-12 text-onyx">
         <h2>Latest Updates</h2>
-        <div className="grid grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-3">
           {posts.map((post) => (
             <PostCard
               key={post._id}
               post={post}
               href={`/updates/${post.slug.current}`}
-              className="shadow-xl/20 rounded-3xl overflow-hidden border border-mist-900 flex flex-col"
+              className="site-card flex flex-col transition-transform hover:-translate-y-1"
               contentClassName="p-6 flex flex-col gap-2"
               imageClassName="relative w-full h-48 bg-olive/15"
             />

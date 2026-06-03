@@ -16,7 +16,7 @@ export default function PostCard({
   post,
   href,
   imageAltFallback = "Post image",
-  className = "flex min-h-full flex-col overflow-hidden rounded-3xl border border-plum/15 bg-white shadow-xl/20",
+  className = "site-card flex min-h-full flex-col transition-transform hover:-translate-y-1",
   contentClassName = "flex flex-1 flex-col gap-3 p-6",
   imageClassName = "relative h-56 w-full bg-olive/15",
   showDate = false,
@@ -40,8 +40,8 @@ export default function PostCard({
             {formatDate(post.publishedAt)}
           </time>
         )}
-        <h3>{post.title}</h3>
-        <p className="font-sans text-onyx/75">
+        <h3 className="card-title">{post.title}</h3>
+        <p className="card-copy">
           {post.excerpt || "No excerpt available yet."}
         </p>
       </div>

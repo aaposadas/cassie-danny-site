@@ -8,11 +8,11 @@
   --foreground: #171717;
 
   /* Brand / custom colors */
-  --color-olive: #858b5f;
-  --color-cream: #fdfff7;
-  --color-onyx: #151515;
-  --color-plum: #7c616c;
-  --color-steelblue: #6d98ba;
+  --color-olive: #7f875c;
+  --color-cream: #f7f7f2;
+  --color-onyx: #171717;
+  --color-plum: #765866;
+  --color-steelblue: #6f91aa;
 
   /* Fonts */
   --font-sans: var(--font-montserrat);
@@ -47,28 +47,28 @@
 ========================= */
 @layer base {
   h1 {
-    @apply font-serif text-5xl font-semibold tracking-wider;
+    @apply font-serif text-4xl font-semibold tracking-wider md:text-5xl;
   }
 
   h2 {
-    @apply font-serif text-4xl font-semibold tracking-wider;
+    @apply font-serif text-3xl font-semibold tracking-wider md:text-4xl;
   }
   h3 {
-    @apply font-serif text-3xl font-semibold tracking-wider;
+    @apply font-serif text-2xl font-semibold tracking-wider md:text-3xl;
   }
 
   .input {
     @apply p-3 w-full
-  bg-[#FDFEF7]
-  border border-[#5B4850]/20
-  text-[#151515]
-  placeholder:text-[#5B4850]/60
+  bg-cream
+  border border-plum/20
+  text-onyx
+  placeholder:text-plum/60
   italic
   rounded-lg
   shadow-sm
   transition
   focus:outline-none
-  focus:border-[#7C616C]/50
+  focus:border-plum/50
   focus:shadow-md;
   }
 }
@@ -79,5 +79,33 @@
 @layer utilities {
   .font-small-caps {
     font-variant: small-caps;
+  }
+
+  .section-pad {
+    @apply px-6 md:px-16 lg:px-32;
+  }
+
+  .section-y {
+    @apply py-16 md:py-20;
+  }
+
+  .site-card {
+    @apply overflow-hidden rounded-2xl border border-plum/15 bg-white shadow-xl/20;
+  }
+
+  .card-title {
+    @apply font-serif text-xl font-semibold tracking-normal md:text-2xl;
+  }
+
+  .card-copy {
+    @apply font-sans leading-7 text-onyx/75;
+  }
+
+  .btn-primary {
+    @apply rounded-lg bg-plum px-5 py-3 font-sans font-semibold text-white transition-colors hover:bg-[#6b535d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-plum/50;
+  }
+
+  .btn-primary-on-dark {
+    @apply rounded-lg bg-cream px-5 py-3 font-sans font-semibold text-onyx transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60;
   }
 }
