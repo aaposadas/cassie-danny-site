@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* =========================
+   Design Tokens
+========================= */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Brand / custom colors */
+  --color-olive: #858b5f;
+  --color-cream: #fdfff7;
+  --color-onyx: #151515;
+  --color-plum: #7c616c;
+  --color-steelblue: #6d98ba;
+
+  /* Fonts */
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-maitree);
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* =========================
+   Tailwind Theme Mapping
+========================= */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-olive: var(--color-olive);
+  --color-cream: var(--color-cream);
+  --color-onyx: var(--color-onyx);
+  --color-steelblue: var(--color-steelblue);
+  --color-plum: var(--color-plum);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+/* =========================
+   Base Styles
+========================= */
+@layer base {
+  h1 {
+    @apply font-serif text-5xl font-semibold tracking-wider;
+  }
+
+  h2 {
+    @apply font-serif text-4xl font-semibold tracking-wider;
+  }
+  h3 {
+    @apply font-serif text-3xl font-semibold tracking-wider;
+  }
+
+  .input {
+    @apply p-3 w-full
+  bg-[#FDFEF7]
+  border border-[#5B4850]/20
+  text-[#151515]
+  placeholder:text-[#5B4850]/60
+  italic
+  rounded-lg
+  shadow-sm
+  transition
+  focus:outline-none
+  focus:border-[#7C616C]/50
+  focus:shadow-md;
+  }
+}
+
+/* =========================
+   Utilities
+========================= */
+@layer utilities {
+  .font-small-caps {
+    font-variant: small-caps;
+  }
+}
